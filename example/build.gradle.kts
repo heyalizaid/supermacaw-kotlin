@@ -10,8 +10,8 @@ android {
         applicationId = "com.supermacaw.example"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         val key = providers.gradleProperty("sampleAppKey").orNull.orEmpty()
         val host = providers.gradleProperty("sampleLinkHost").orNull ?: "go.example.com"
         require(key.isEmpty() || key.matches(Regex("smpk_[a-f0-9]{48}")))

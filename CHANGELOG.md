@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 · Release candidate
+
+- Exclude local Dokka build configuration from the documentation JAR.
+- Add an owner-approved Maven Central release workflow with an exact commit and tag check, signed bundle validation and offline release tests.
+- Add Gradle and AI setup instructions with an explicit source fallback.
+- Keep the 0.1.0 Android runtime API and attribution behavior unchanged.
+
+The registry release remains pending until Maven Central confirms publication.
+
 ## 0.1.0 · Beta
 
 - Android App Links, Google Play Install Referrer and explicit code redemption.
@@ -7,4 +16,4 @@
 - Typed Kotlin coroutine APIs for first open, sign-in, signup and named events.
 - Local test app, automated tests and unsigned Maven staging with sources and Dokka documentation.
 
-Maven Central publication is pending.
+Distributed as a Git tag.

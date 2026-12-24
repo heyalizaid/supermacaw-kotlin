@@ -7,6 +7,9 @@
 *.keystore
 *.asc
 *.gpg
+__pycache__/
+*.pem
+*.key
 *.kdbx
 *.p12
 local.properties

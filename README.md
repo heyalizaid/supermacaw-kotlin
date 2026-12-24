@@ -2,15 +2,37 @@
 
 [SuperMacaw](https://supermacaw.com) · [Mobile tracking](https://supermacaw.com/mobile-apps) · [API guide](https://supermacaw.com/docs/mobile-api) · [AI setup](AI_SETUP.md) · [Help](https://supermacaw.com/help/mobile-apps)
 
-Connect a referral to an Android App Link or an install from Google Play. SuperMacaw returns an installation receipt your server can bind to an authenticated customer. Your existing billing provider continues to handle purchases.
+## What is SuperMacaw?
+
+[SuperMacaw](https://supermacaw.com) lets founders run partner programs for web and mobile apps. Partners share a link. You can trace a visit to a signup, a purchase and recurring commissions in one dashboard.
+
+This Kotlin SDK handles Android App Links, Google Play Install Referrer and app events. Your server authenticates each customer and confirms attribution. Your billing provider reports payments. An app event alone can never authorize a purchase or commission.
 
 **Beta · Android 6.0 (API 23) or newer · Kotlin 2.1+ · JDK 17**
 
-Authorized SuperMacaw accounts can test with a valid app key. Live tracking requires active paid coverage, a live program and valid credentials. This repository is licensed under the [SuperMacaw SDK License](LICENSE). Maven Central publication and the hosted mobile API rollout are pending. You can build the example and run local tests before hosted tracking is enabled. Use the source installation below until a release is available.
+Authorized SuperMacaw accounts can test with a valid app key. Live tracking requires active paid coverage, a live program and valid credentials. This repository is licensed under the [SuperMacaw SDK License](LICENSE). Maven Central publication and the hosted mobile API rollout are pending. You can build the example and run local tests before hosted tracking is enabled.
+
+## Install with an AI coding agent
+
+Open the app repository and paste the [Android setup prompt](AI_SETUP.md) into your coding agent. It checks the framework, adds the dependency, connects your existing sign-in and billing flow and starts in test mode. Keep signing keys, customer data and private links out of chat.
+
+## Install with Gradle
+
+Release candidate **0.1.1** includes corrected documentation packaging. Check the [Maven Central listing](https://central.sonatype.com/artifact/io.github.heyalizaid/supermacaw-android/0.1.1) before using a registry dependency. Until Central resolves this version, follow **Install from source** below.
+
+For a published release, include `google()` and `mavenCentral()` in the repositories inside `dependencyResolutionManagement` in `settings.gradle.kts`. Add this dependency to the app module’s `build.gradle.kts`.
+
+```kotlin
+dependencies {
+    implementation("io.github.heyalizaid:supermacaw-android:0.1.1")
+}
+```
+
+Check the resolved version with `./gradlew :app:dependencyInsight --dependency supermacaw-android --configuration debugRuntimeClasspath`. Remove an existing source substitution before testing the registry release.
 
 ## Install from source
 
-Check out [this repository](https://github.com/heyalizaid/supermacaw-kotlin) at the `0.1.0` tag under `vendor/supermacaw-kotlin` in your Android project. Add this to the host project's `settings.gradle.kts`. Keep `google()` and `mavenCentral()` in your dependency repositories.
+Check out [this repository](https://github.com/heyalizaid/supermacaw-kotlin) under `vendor/supermacaw-kotlin` in your Android project. Use the existing `0.1.0` tag until `0.1.1` is tagged. Pin the version in your dependency declaration to the same tag. Add this to the host project's `settings.gradle.kts`. Keep `google()` and `mavenCentral()` in your dependency repositories.
 
 ```kotlin
 includeBuild("vendor/supermacaw-kotlin") {
@@ -20,13 +42,7 @@ includeBuild("vendor/supermacaw-kotlin") {
 }
 ```
 
-Add the dependency in your Android application module. The composite build above resolves the local source.
-
-```kotlin
-dependencies {
-    implementation("io.github.heyalizaid:supermacaw-android:0.1.0")
-}
-```
+Use the Gradle dependency above with the matching source version. The composite build resolves your local copy. Keep the SDK license with the distributed app.
 
 The SDK uses Kotlin coroutines and [Google Play Install Referrer 2.2](https://developer.android.com/google/play/installreferrer/library). Android merges internet access and Play's install referrer service permission into the app. The SDK requests no runtime permissions. Review the final manifest, consent rules, privacy disclosures and [Play Data safety form](https://developer.android.com/privacy-and-security/declare-data-use) for your app.
 

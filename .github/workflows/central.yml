@@ -1,0 +1,72 @@
+name: Publish Android SDK to Maven Central
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Approved release tag in the form x.y.z
+        type: string
+        required: true
+      confirmation:
+        description: Type PUBLISH followed by a space and the full group:artifact:version
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supermacaw-android-central
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'heyalizaid/supermacaw-kotlin' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      github.ref == 'refs/heads/main'
+    environment: maven-central
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_CONFIRMATION: ${{ inputs.confirmation }}
+      APPROVED_COMMIT: ${{ vars.CENTRAL_RELEASE_SHA }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify owner approval, tag, current main and unused coordinate
+        run: |
+          python3 -B -m unittest discover -s scripts
+          python3 -B scripts/central.py check
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+        with:
+          gradle-version: '8.10.2'
+          cache-disabled: true
+      - name: Test and build without credentials
+        run: |
+          gradle --no-daemon --no-build-cache :sdk:testDebugUnitTest :sdk:lintRelease :example:assembleDebug
+          gradle --no-daemon --no-build-cache :sdk:publishReleasePublicationToStagingRepository
+      - name: Sign in memory using installed dependencies
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          test -n "$SIGNING_KEY" && test -n "$SIGNING_PASSWORD" || { echo "Missing signing credentials"; exit 1; }
+          gradle --offline --no-daemon --no-configuration-cache --no-build-cache -PsignRelease=true :sdk:centralBundle >/dev/null 2>&1 || {
+            echo "Signing failed. Check the release key and password privately."
+            exit 1
+          }
+      - name: Validate signed bundle
+        run: python3 -B scripts/central.py inspect
+      - name: Publish and wait for Central confirmation
+        env:
+          CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+        run: python3 -B scripts/central.py publish
