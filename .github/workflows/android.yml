@@ -1,0 +1,46 @@
+name: Android SDK
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Test, lint and assemble
+        run: gradle --no-daemon :sdk:testDebugUnitTest :sdk:lintRelease :sdk:assembleRelease :example:assembleDebug
+      - name: Stage release locally without signing
+        run: gradle --no-daemon :sdk:publishReleasePublicationToStagingRepository
+      - name: Check release contents
+        run: |
+          cd sdk/build/staging/io/github/heyalizaid/supermacaw-android/0.1.0
+          test -s supermacaw-android-0.1.0.pom
+          unzip -t supermacaw-android-0.1.0.aar
+          unzip -Z1 *-sources.jar | grep 'SuperMacaw.kt'
+          unzip -Z1 *-javadoc.jar | grep 'index.html'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supermacaw-android-unsigned
+          path: sdk/build/staging/io/github/heyalizaid/supermacaw-android/0.1.0/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: sdk/build/reports/
+          if-no-files-found: ignore
