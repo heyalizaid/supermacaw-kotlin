@@ -34,6 +34,8 @@ dependencies {
 val apiDocs by tasks.registering(Jar::class) {
     archiveClassifier.set("javadoc")
     from(tasks.named("dokkaGeneratePublicationHtml"))
+    // Dokka emits a build-machine configuration file next to the public HTML.
+    exclude("**/dokka-configuration.json")
 }
 
 val staging = layout.buildDirectory.dir("staging")

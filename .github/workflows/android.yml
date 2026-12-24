@@ -33,6 +33,10 @@ jobs:
           unzip -t supermacaw-android-0.1.0.aar
           unzip -Z1 *-sources.jar | grep 'SuperMacaw.kt'
           unzip -Z1 *-javadoc.jar | grep 'index.html'
+          if unzip -Z1 *-javadoc.jar | grep -E '(^|/)dokka-configuration\.json$'; then
+            echo 'Unexpected Dokka machine metadata'
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: supermacaw-android-unsigned

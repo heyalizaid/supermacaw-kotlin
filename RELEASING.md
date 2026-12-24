@@ -12,7 +12,7 @@ gradle --no-daemon clean
 gradle --no-daemon -PsignRelease=true :sdk:centralBundle
 ```
 
-5. Inspect `sdk/build/distributions/supermacaw-android-0.1.0-central.zip`. Verify the POM, AAR, sources, Dokka HTML documentation, checksums and detached signatures. The bundle task creates a local archive only.
+5. Use the reviewed packaging revision that excludes Dokka build configuration. Inspect `sdk/build/distributions/supermacaw-android-0.1.0-central.zip`. Verify the POM, AAR, sources, Dokka HTML documentation, checksums and detached signatures. The bundle task creates a local archive only.
 6. An authorized release owner can [upload the bundle](https://central.sonatype.org/publish/publish-portal-upload/) for validation. Review the staged release before publishing. Check the resulting coordinate in a clean Android consumer with no composite build and archive the verification results.
 
 If signing is unavailable, stop after step 3. Never share signing keys or publishing tokens with a coding agent.
