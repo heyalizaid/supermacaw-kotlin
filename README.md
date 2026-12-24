@@ -10,7 +10,7 @@ This Kotlin SDK handles Android App Links, Google Play Install Referrer and app 
 
 **Beta · Android 6.0 (API 23) or newer · Kotlin 2.1+ · JDK 17**
 
-Authorized SuperMacaw accounts can test with a valid app key. Live tracking requires active paid coverage, a live program and valid credentials. This repository is licensed under the [SuperMacaw SDK License](LICENSE). Maven Central publication and the hosted mobile API rollout are pending. You can build the example and run local tests before hosted tracking is enabled.
+Authorized SuperMacaw accounts can test with a valid app key. Live tracking requires active paid coverage, a live program and valid credentials. This repository is licensed under the [SuperMacaw SDK License](LICENSE). The Android SDK is available on Maven Central. Hosted mobile tracking still requires the SuperMacaw API rollout. You can build the example and run local tests before hosted tracking is enabled.
 
 ## Install with an AI coding agent
 
@@ -18,9 +18,9 @@ Open the app repository and paste the [Android setup prompt](AI_SETUP.md) into y
 
 ## Install with Gradle
 
-Release candidate **0.1.1** includes corrected documentation packaging. Check the [Maven Central listing](https://central.sonatype.com/artifact/io.github.heyalizaid/supermacaw-android/0.1.1) before using a registry dependency. Until Central resolves this version, follow **Install from source** below.
+Install [SuperMacaw for Android 0.1.1](https://central.sonatype.com/artifact/io.github.heyalizaid/supermacaw-android/0.1.1) from Maven Central. For help, email [support@supermacaw.com](mailto:support@supermacaw.com) with the SDK version and a sanitized error code. Omit credentials, personal data and referral links.
 
-For a published release, include `google()` and `mavenCentral()` in the repositories inside `dependencyResolutionManagement` in `settings.gradle.kts`. Add this dependency to the app module’s `build.gradle.kts`.
+Include `google()` and `mavenCentral()` in the repositories inside `dependencyResolutionManagement` in `settings.gradle.kts`. Add this dependency to the app module’s `build.gradle.kts`.
 
 ```kotlin
 dependencies {
@@ -32,7 +32,7 @@ Check the resolved version with `./gradlew :app:dependencyInsight --dependency s
 
 ## Install from source
 
-Check out [this repository](https://github.com/heyalizaid/supermacaw-kotlin) under `vendor/supermacaw-kotlin` in your Android project. Use the existing `0.1.0` tag until `0.1.1` is tagged. Pin the version in your dependency declaration to the same tag. Add this to the host project's `settings.gradle.kts`. Keep `google()` and `mavenCentral()` in your dependency repositories.
+Check out [this repository](https://github.com/heyalizaid/supermacaw-kotlin) under `vendor/supermacaw-kotlin` in your Android project. Check out the `0.1.1` tag. Pin the version in your dependency declaration to the same tag. Add this to the host project's `settings.gradle.kts`. Keep `google()` and `mavenCentral()` in your dependency repositories.
 
 ```kotlin
 includeBuild("vendor/supermacaw-kotlin") {

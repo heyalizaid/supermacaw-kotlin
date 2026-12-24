@@ -17,9 +17,9 @@ existing link router, billing provider and server. Preserve existing routes, log
 billing and web tracking. Confirm the project matches the intended app.
 
 Check the Maven Central POM for io.github.heyalizaid:supermacaw-android:0.1.1.
-If published, keep google() and mavenCentral() and use the exact Gradle dependency
-implementation("io.github.heyalizaid:supermacaw-android:0.1.1"). Otherwise use
-the README composite build with the latest verified 0.1.1 or 0.1.0 source tag.
+Keep google() and mavenCentral() and use the exact Gradle dependency
+implementation("io.github.heyalizaid:supermacaw-android:0.1.1"). If Maven is unavailable and the owner approves a source build, use
+the README composite build with the matching 0.1.1 tag.
 Match the declared version to the checked-out tag. Do not use unpinned branches,
 dynamic versions, private repositories, or both installation methods together.
 Check the resolved artifact with dependencyInsight and report which source won.

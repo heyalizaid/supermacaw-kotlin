@@ -31,7 +31,11 @@ android {
 kotlin { jvmToolchain(17) }
 
 dependencies {
-    implementation(project(":sdk"))
+    if (providers.gradleProperty("usePublishedSuperMacaw").orNull == "true") {
+        implementation("io.github.heyalizaid:supermacaw-android:0.1.1")
+    } else {
+        implementation(project(":sdk"))
+    }
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")

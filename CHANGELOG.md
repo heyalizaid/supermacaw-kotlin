@@ -1,13 +1,13 @@
 # Changelog
 
-## 0.1.1 · Release candidate
+## 0.1.1 · Beta
 
 - Exclude local Dokka build configuration from the documentation JAR.
 - Add an owner-approved Maven Central release workflow with an exact commit and tag check, signed bundle validation and offline release tests.
 - Add Gradle and AI setup instructions with an explicit source fallback.
 - Keep the 0.1.0 Android runtime API and attribution behavior unchanged.
 
-The registry release remains pending until Maven Central confirms publication.
+This is the first [Maven Central release](https://central.sonatype.com/artifact/io.github.heyalizaid/supermacaw-android/0.1.1).
 
 ## 0.1.0 · Beta
 

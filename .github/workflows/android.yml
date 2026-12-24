@@ -26,6 +26,10 @@ jobs:
           gradle-version: '8.10.2'
       - name: Test, lint and assemble
         run: gradle --no-daemon :sdk:testDebugUnitTest :sdk:lintRelease :sdk:assembleRelease :example:assembleDebug
+      - name: Build the example against Maven Central
+        run: |
+          gradle --no-daemon -PusePublishedSuperMacaw=true :example:assembleDebug
+          gradle --no-daemon -PusePublishedSuperMacaw=true :example:dependencyInsight --configuration debugRuntimeClasspath --dependency supermacaw-android | grep -F 'io.github.heyalizaid:supermacaw-android:0.1.1'
       - name: Stage release locally without signing
         run: gradle --no-daemon :sdk:publishReleasePublicationToStagingRepository
       - name: Check release contents

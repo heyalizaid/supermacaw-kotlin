@@ -1,6 +1,6 @@
 # Releasing SuperMacaw for Android
 
-The SDK uses numeric semantic versions. Version 0.1.0 remains an immutable source release. The next Maven candidate is `io.github.heyalizaid:supermacaw-android:0.1.1`. A tag or a successful build alone does not publish anything.
+The SDK uses numeric semantic versions. Version 0.1.0 remains an immutable source release. The first Maven Central release is `io.github.heyalizaid:supermacaw-android:0.1.1`. A tag or a successful build alone does not publish anything.
 
 ## Owner setup
 
