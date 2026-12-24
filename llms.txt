@@ -1,0 +1,14 @@
+# SuperMacaw Android SDK
+
+> Proprietary Kotlin SDK for authorized SuperMacaw applications. Android API 23+, Kotlin 2.1+, JDK 17. Maven Central publication is pending. Use the README source installation. Live tracking requires active paid coverage, a live program and valid credentials.
+
+- [Integration and consent](https://github.com/heyalizaid/supermacaw-kotlin/blob/main/README.md)
+- [Coding-agent instructions](https://github.com/heyalizaid/supermacaw-kotlin/blob/main/AI_SETUP.md)
+- [Test application](https://github.com/heyalizaid/supermacaw-kotlin/tree/main/example)
+- [Mobile setup](https://supermacaw.com/docs/markdown/mobile-apps.md)
+- [Server verification](https://supermacaw.com/docs/markdown/mobile-api.md)
+- [RevenueCat](https://supermacaw.com/docs/markdown/revenuecat.md)
+- [Superwall](https://supermacaw.com/docs/markdown/superwall.md)
+- [Signed custom orders](https://supermacaw.com/docs/markdown/custom-orders.md)
+
+Use com.supermacaw.sdk.SuperMacaw with test = true and hasConsent. Await start(intent), forward onNewIntent to handleIntent, then call identify and signup only after the corresponding authentication events. Forward the receipt's installId to the authenticated backend. Never include private credentials or personal data in a prompt. No client event can authorize a financial reward.
